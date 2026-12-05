@@ -1,0 +1,1161 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Ghofrane Ben Salem, étudiante en cybersécurité et industrie intelligente.">
+  <title>Ghofrane Ben Salem | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #080d17;
+      --surface: #101827;
+      --surface2: #141f31;
+      --text: #edf3ff;
+      --muted: #9baac0;
+      --accent: #48e0bd;
+      --accent2: #6ca8ff;
+      --border: rgba(255,255,255,.09);
+      --mono: "DM Mono", monospace;
+      --font: "Inter", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 100px 0;
+      scroll-margin-top: 75px;
+    }
+
+    .section-label {
+      color: var(--accent);
+      font: 13px var(--mono);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 5vw, 42px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 42px;
+    }
+
+    /* Navigation */
+
+    header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1000;
+      background: rgba(8,13,23,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--muted);
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      color: var(--text);
+      background: transparent;
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 130px 0 80px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      right: -150px;
+      top: 15%;
+      background: radial-gradient(circle, rgba(72,224,189,.13), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 800px;
+    }
+
+    .terminal-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(72,224,189,.3);
+      background: rgba(72,224,189,.07);
+      padding: 9px 15px;
+      border-radius: 30px;
+      color: var(--accent);
+      font: 12px var(--mono);
+      margin-bottom: 28px;
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.12;
+      letter-spacing: -3px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(17px, 2.5vw, 21px);
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 21px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      transition: .25s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #07131a;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(72,224,189,.2);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .about-card {
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .about-card h3 {
+      margin-bottom: 20px;
+    }
+
+    .info-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-item:last-child {
+      border: 0;
+    }
+
+    .info-item small {
+      display: block;
+      color: var(--muted);
+      font: 11px var(--mono);
+      margin-bottom: 4px;
+    }
+
+    .info-item strong {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 25px;
+      border-radius: 12px;
+      transition: .25s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(72,224,189,.4);
+    }
+
+    .skill-icon {
+      color: var(--accent);
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .skill-card h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      background: rgba(108,168,255,.09);
+      border: 1px solid rgba(108,168,255,.16);
+      color: #b8d4ff;
+      border-radius: 5px;
+      padding: 5px 9px;
+      font: 11px var(--mono);
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 27px;
+      transition: .3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(72,224,189,.4);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .project-icon {
+      font-size: 25px;
+      color: var(--accent);
+    }
+
+    .project-number {
+      color: #62728a;
+      font: 12px var(--mono);
+    }
+
+    .project-card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 13px;
+      flex-grow: 1;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .project-links a {
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Education */
+
+    .timeline {
+      border-left: 1px solid rgba(72,224,189,.4);
+      margin-left: 8px;
+      padding-left: 28px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 35px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      left: -34px;
+      top: 7px;
+      box-shadow: 0 0 12px rgba(72,224,189,.5);
+    }
+
+    .timeline-date {
+      color: var(--accent);
+      font: 12px var(--mono);
+      margin-bottom: 7px;
+    }
+
+    .timeline-item h3 {
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 40px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .contact-link {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      margin: 17px 0;
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-link i {
+      color: var(--accent);
+      width: 20px;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 27px;
+      border-radius: 13px;
+    }
+
+    .contact-form label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      display: block;
+      width: 100%;
+      margin-top: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 13px;
+      color: var(--text);
+      font: 13px var(--font);
+      outline: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .contact-form button {
+      width: fit-content;
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+    /* Reveal animations */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Responsive */
+
+    @media (max-width: 800px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: var(--surface);
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 580px) {
+      .section {
+        padding: 75px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        gap: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a href="#accueil" class="logo">GB<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ACCUEIL -->
+
+  <section class="hero" id="accueil">
+    <div class="container">
+      <div class="hero-content reveal">
+        <div class="terminal-tag">
+          <span class="pulse"></span>
+          Étudiante en cybersécurité
+        </div>
+
+        <h1>Ghofrane<br><span>Ben Salem.</span></h1>
+
+        <p class="hero-subtitle">
+          Cybersécurité · Réseaux · Systèmes · Industrie intelligente
+        </p>
+
+        <p class="hero-description">
+          Étudiante en deuxième année de Master Cybersécurité et Industrie
+          Intelligente à la Faculté des Sciences de Sfax. Passionnée par
+          la sécurité informatique, les infrastructures réseau et les
+          nouvelles technologies, je développe mes compétences à travers
+          des projets pratiques et des environnements de laboratoire.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projets" class="btn btn-primary">
+            <i class="fas fa-code"></i> Découvrir mes projets
+          </a>
+
+          <a href="#contact" class="btn btn-outline">
+            <i class="fas fa-envelope"></i> Me contacter
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+
+  <section class="section" id="apropos">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="section-label">01 / À propos</p>
+          <h2 class="section-title">Qui suis-je ?</h2>
+
+          <p>
+            Je suis étudiante en deuxième année de Master
+            <strong>Cybersécurité et Industrie Intelligente</strong>
+            à la Faculté des Sciences de Sfax, en Tunisie.
+          </p>
+
+          <p>
+            Mon parcours universitaire m'a permis d'acquérir des bases
+            en informatique, systèmes, réseaux et développement.
+            Je m'intéresse particulièrement à la sécurisation des
+            infrastructures informatiques, à la supervision réseau
+            et à l'intégration de solutions intelligentes.
+          </p>
+
+          <p>
+            À travers mes projets académiques, je cherche à mettre
+            en pratique mes connaissances, à découvrir de nouvelles
+            technologies et à développer une approche orientée vers
+            la résolution de problèmes concrets.
+          </p>
+        </div>
+
+        <div class="about-card reveal">
+          <h3>Informations</h3>
+
+          <div class="info-item">
+            <small>FORMATION</small>
+            <strong>Master 2</strong>
+          </div>
+
+          <div class="info-item">
+            <small>SPÉCIALITÉ</small>
+            <strong>Cybersécurité et Industrie Intelligente</strong>
+          </div>
+
+          <div class="info-item">
+            <small>ÉTABLISSEMENT</small>
+            <strong>Faculté des Sciences de Sfax</strong>
+          </div>
+
+          <div class="info-item">
+            <small>LOCALISATION</small>
+            <strong>Sfax, Tunisie</strong>
+          </div>
+
+          <div class="info-item">
+            <small>OBJECTIF</small>
+            <strong>Stage PFE en cybersécurité et technologies IT</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+
+  <section class="section" id="competences">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">02 / Expertise</p>
+        <h2 class="section-title">Mes compétences</h2>
+        <p class="section-intro">
+          Les technologies et domaines que j'ai étudiés ou utilisés
+          dans le cadre de ma formation et de mes projets.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+
+        <article class="skill-card reveal">
+          <div class="skill-icon"><i class="fas fa-shield-halved"></i></div>
+          <h3>Cybersécurité</h3>
+          <p>Notions de sécurité informatique, protection des systèmes et analyse des événements.</p>
+          <div class="tags">
+            <span class="tag">FortiGate</span>
+            <span class="tag">Wazuh</span>
+            <span class="tag">SIEM</span>
+            <span class="tag">Suricata</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-icon"><i class="fas fa-network-wired"></i></div>
+          <h3>Réseaux</h3>
+          <p>Conception, configuration et segmentation d'infrastructures réseau.</p>
+          <div class="tags">
+            <span class="tag">VLAN</span>
+            <span class="tag">TCP/IP</span>
+            <span class="tag">OSPF</span>
+            <span class="tag">VPN</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-icon"><i class="fas fa-server"></i></div>
+          <h3>Systèmes</h3>
+          <p>Administration et utilisation d'environnements Linux et Windows.</p>
+          <div class="tags">
+            <span class="tag">Linux</span>
+            <span class="tag">Windows Server</span>
+            <span class="tag">Active Directory</span>
+            <span class="tag">VMware</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Supervision</h3>
+          <p>Surveillance des équipements, collecte des métriques et visualisation.</p>
+          <div class="tags">
+            <span class="tag">Zabbix</span>
+            <span class="tag">Grafana</span>
+            <span class="tag">SNMP</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-icon"><i class="fas fa-code"></i></div>
+          <h3>Programmation</h3>
+          <p>Développement de projets et scripts dans différents environnements.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">MicroPython</span>
+            <span class="tag">PHP</span>
+            <span class="tag">SQL</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-icon"><i class="fas fa-cloud"></i></div>
+          <h3>Outils et environnements</h3>
+          <p>Simulation, virtualisation et gestion de projets informatiques.</p>
+          <div class="tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">GNS3</span>
+            <span class="tag">Wokwi</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+
+  <section class="section" id="projets">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">03 / Réalisations</p>
+        <h2 class="section-title">Mes projets</h2>
+        <p class="section-intro">
+          Une sélection de projets académiques et personnels réalisés
+          dans les domaines des réseaux, de la cybersécurité,
+          de la supervision et de l'IoT.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+
+        <article class="project-card reveal">
+          <div class="project-top">
+            <div class="project-icon"><i class="fas fa-shield-halved"></i></div>
+            <span class="project-number">01 / CYBERSÉCURITÉ</span>
+          </div>
+
+          <h3>Sécurisation d'un réseau LAN avec FortiGate</h3>
+
+          <p>
+            Étude et conception d'une solution de sécurisation d'un
+            réseau local basée sur FortiGate, avec segmentation VLAN,
+            règles de filtrage, haute disponibilité et intégration
+            de services réseau.
+          </p>
+
+          <div class="tags">
+            <span class="tag">FortiGate</span>
+            <span class="tag">VLAN</span>
+            <span class="tag">GNS3</span>
+            <span class="tag">Active Directory</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-github"></i> Code source
+            </a>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              <i class="fas fa-file-alt"></i> Documentation
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">
+            <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+            <span class="project-number">02 / SUPERVISION</span>
+          </div>
+
+          <h3>Supervision réseau avec Zabbix</h3>
+
+          <p>
+            Mise en place d'une solution de supervision permettant
+            de surveiller les équipements et les ressources système,
+            de collecter les métriques et de configurer des alertes.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Zabbix</span>
+            <span class="tag">SNMP</span>
+            <span class="tag">Ubuntu</span>
+            <span class="tag">Grafana</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-github"></i> Code source
+            </a>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              <i class="fas fa-file-alt"></i> Documentation
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">
+            <div class="project-icon"><i class="fas fa-house-signal"></i></div>
+            <span class="project-number">03 / IoT</span>
+          </div>
+
+          <h3>Station de surveillance pour les personnes âgées</h3>
+
+          <p>
+            Conception d'une station intelligente basée sur ESP32
+            et MicroPython, intégrant plusieurs capteurs, un écran OLED
+            et un système de notification par e-mail.
+          </p>
+
+          <div class="tags">
+            <span class="tag">ESP32</span>
+            <span class="tag">MicroPython</span>
+            <span class="tag">Wokwi</span>
+            <span class="tag">IoT</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-github"></i> Code source
+            </a>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              <i class="fas fa-file-alt"></i> Documentation
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">
+            <div class="project-icon"><i class="fas fa-calendar-check"></i></div>
+            <span class="project-number">04 / DÉVELOPPEMENT</span>
+          </div>
+
+          <h3>StudyHub – Student Planner</h3>
+
+          <p>
+            Développement d'une application web destinée à
+            l'organisation des activités étudiantes, avec gestion
+            des tâches, notes, calendrier et cours.
+          </p>
+
+          <div class="tags">
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-github"></i> Code source
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+
+  <section class="section" id="parcours">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">04 / Formation</p>
+        <h2 class="section-title">Mon parcours académique</h2>
+        <p class="section-intro">
+          Mon parcours universitaire et les étapes qui m'ont
+          conduite vers la cybersécurité.
+        </p>
+      </div>
+
+      <div class="timeline reveal">
+
+        <div class="timeline-item">
+          <div class="timeline-date">2026 – 2027</div>
+          <h3>Master Cybersécurité et Industrie Intelligente</h3>
+          <p>Faculté des Sciences de Sfax – Tunisie</p>
+          <p>Deuxième année de Master Professionnel.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">2025 – 2026</div>
+          <h3>Master Systèmes, Réseaux et Cloud Computing</h3>
+          <p>Faculté des Sciences de Sfax – Tunisie</p>
+          <p>Première année de Master Professionnel.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">2022 – 2025</div>
+          <h3>Licence en Sciences et Technologies de l'Information et de la Communication</h3>
+          <p>Spécialité : Sécurité des réseaux.</p>
+          <p>Institut supérieur des études technologiques de Gabes – Tunisie</p>
+          <p>Projet de fin d'études réalisé à Tunisie Télécom.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">05 / Contact</p>
+        <h2 class="section-title">Travaillons ensemble</h2>
+        <p class="section-intro">
+          Vous souhaitez discuter d'une opportunité de stage,
+          d'un projet ou simplement échanger ? N'hésitez pas à me contacter.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-info reveal">
+          <p>
+            Je suis ouverte aux opportunités de stage PFE et aux
+            échanges autour de la cybersécurité, des réseaux,
+            des systèmes et des technologies intelligentes.
+          </p>
+
+          <a class="contact-link"
+             href="https://mail.google.com/mail/?view=cm&fs=1&to=bsalemghofrane@gmail.com"
+             target="_blank"
+             rel="noopener noreferrer">
+              <i class="fas fa-envelope"></i>
+              bsalemghofrane@gmail.com
+          </a>
+
+          <a class="contact-link" href="https://github.com/bensalemGhofrane" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github"></i>
+            Mon GitHub
+          </a>
+
+          <a class="contact-link" href="https://www.linkedin.com/in/ghofrane-bensalem-296902352/" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-linkedin"></i>
+            Mon LinkedIn
+          </a>
+
+          <div class="contact-link">
+            <i class="fas fa-location-dot"></i>
+            Sfax, Tunisie
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <label>
+            Votre nom
+            <input type="text" id="visitorName" placeholder="Nom et prénom" required>
+          </label>
+
+          <label>
+            Votre adresse e-mail
+            <input type="email" id="visitorEmail" placeholder="exemple@email.com" required>
+          </label>
+
+          <label>
+            Sujet
+            <input type="text" id="visitorSubject" placeholder="Sujet du message" required>
+          </label>
+
+          <label>
+            Votre message
+            <textarea id="visitorMessage" placeholder="Écrivez votre message..." required></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i> Préparer mon e-mail
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> Ghofrane Ben Salem · Conçu avec passion et curiosité.
+  </div>
+</footer>
+
+<script>
+  // Menu mobile
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.innerHTML = isOpen
+      ? '<i class="fas fa-xmark"></i>'
+      : '<i class="fas fa-bars"></i>';
+  });
+
+  // Fermer le menu après un clic
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+    });
+  });
+
+  // Année automatique
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Apparition progressive des sections
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+
+  // Formulaire : ouvre directement Gmail
+  document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const destination = "bsalemghofrane@gmail.com";
+    const name = document.getElementById("visitorName").value.trim();
+    const email = document.getElementById("visitorEmail").value.trim();
+    const subject = document.getElementById("visitorSubject").value.trim();
+    const message = document.getElementById("visitorMessage").value.trim();
+
+    const body =
+      "Nom : " + name + "\n" +
+      "E-mail : " + email + "\n\n" +
+      message;
+
+    const gmailUrl =
+      "https://mail.google.com/mail/?view=cm&fs=1" +
+      "&to=" + encodeURIComponent(destination) +
+      "&su=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+    window.open(gmailUrl, "_blank");
+  });
+</script>
+
+</body>
+</html>
