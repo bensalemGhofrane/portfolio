@@ -8,4 +8,4 @@ Ce portfolio présente mon parcours académique, mes compétences techniques, ai
 
 **Technologies utilisées :** HTML, CSS et JavaScript.
 
-🌐 **Portfolio en ligne :** (lien GitHub Pages à ajouter)
+🌐 **Portfolio en ligne :** [(lien GitHub Pages à ajouter)](https://bensalemghofrane.github.io/portfolio/)
